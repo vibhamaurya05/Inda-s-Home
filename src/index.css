@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Glassmorphism Dark Theme */
+    --background: 210 30% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 210 30% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 210 30% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary - Vibrant Blue */
+    --primary: 220 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 220 91% 70%;
+
+    /* Secondary - Purple Accent */
+    --secondary: 270 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Glass Effect Colors */
+    --glass: 210 30% 15%;
+    --glass-border: 210 40% 25%;
+
+    --muted: 210 30% 20%;
+    --muted-foreground: 210 30% 70%;
+
+    --accent: 270 70% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 40% 25%;
+    --input: 210 30% 18%;
+    --ring: 220 91% 60%;
+
+    --radius: 1rem;
+
+    /* Sidebar colors for glassmorphism */
+    --sidebar-background: 210 30% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 220 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 30% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 210 40% 25%;
+    --sidebar-ring: 220 91% 60%;
+
+    /* Custom Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 91% 60%), hsl(270 70% 60%));
+    --gradient-glass: linear-gradient(135deg, hsla(210, 30%, 15%, 0.7), hsla(210, 30%, 20%, 0.3));
+    --gradient-bg: linear-gradient(135deg, hsl(210 30% 8%), hsl(220 30% 12%));
+
+    /* Shadows & Effects */
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.37);
+    --shadow-glow: 0 0 40px hsla(220, 91%, 60%, 0.3);
+    --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .dark {
+    /* Same colors for dark mode as this is already dark themed */
+    --background: 210 30% 8%;
+    --foreground: 210 40% 98%;
+    --card: 210 30% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 210 30% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 220 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 70% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 30% 20%;
+    --muted-foreground: 210 30% 70%;
+    --accent: 270 70% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 40% 25%;
+    --input: 210 30% 18%;
+    --ring: 220 91% 60%;
+    --sidebar-background: 210 30% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 220 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 30% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 210 40% 25%;
+    --sidebar-ring: 220 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: var(--gradient-bg);
+    min-height: 100vh;
+  }
+}
+
+/* Glassmorphism Utilities */
+@layer utilities {
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl p-6;
+  }
+  
+  .glass-nav {
+    @apply glass rounded-full px-6 py-3;
+  }
+  
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
