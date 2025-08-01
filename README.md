@@ -4,8 +4,7 @@ A modern rental property management website with SEO optimization and Google Map
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/c64f86a9-ff17-40ea-ba41-217d769e553d
-
+**URL**:https://inda-s-home.vercel.app
 ## How can I edit this code?
 
 There are several ways of editing your application.
